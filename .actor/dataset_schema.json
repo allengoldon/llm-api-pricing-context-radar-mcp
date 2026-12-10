@@ -1,0 +1,98 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "LLM API Pricing, Context Window & FinOps Value Signals",
+      "transformation": {
+        "fields": [
+          "model_id",
+          "provider",
+          "mode",
+          "input_usd_per_1m",
+          "output_usd_per_1m",
+          "blended_usd_per_1m",
+          "estimated_monthly_workload_usd",
+          "context_window",
+          "max_output_tokens",
+          "supports_vision",
+          "supports_tool_calling",
+          "supports_structured_outputs",
+          "supports_reasoning",
+          "finops_value_score",
+          "finops_tier",
+          "source_feeds_label"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "model_id": {
+            "label": "Model ID",
+            "format": "text"
+          },
+          "provider": {
+            "label": "Provider",
+            "format": "text"
+          },
+          "mode": {
+            "label": "Mode",
+            "format": "text"
+          },
+          "input_usd_per_1m": {
+            "label": "Input ($/1M)",
+            "format": "number"
+          },
+          "output_usd_per_1m": {
+            "label": "Output ($/1M)",
+            "format": "number"
+          },
+          "blended_usd_per_1m": {
+            "label": "Blended ($/1M)",
+            "format": "number"
+          },
+          "estimated_monthly_workload_usd": {
+            "label": "Est. Monthly ($)",
+            "format": "number"
+          },
+          "context_window": {
+            "label": "Context Window",
+            "format": "number"
+          },
+          "max_output_tokens": {
+            "label": "Max Output",
+            "format": "number"
+          },
+          "supports_vision": {
+            "label": "Vision",
+            "format": "boolean"
+          },
+          "supports_tool_calling": {
+            "label": "Tools",
+            "format": "boolean"
+          },
+          "supports_structured_outputs": {
+            "label": "Structured",
+            "format": "boolean"
+          },
+          "supports_reasoning": {
+            "label": "Reasoning",
+            "format": "boolean"
+          },
+          "finops_value_score": {
+            "label": "FinOps Score",
+            "format": "number"
+          },
+          "finops_tier": {
+            "label": "Tier",
+            "format": "text"
+          },
+          "source_feeds_label": {
+            "label": "Feeds",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

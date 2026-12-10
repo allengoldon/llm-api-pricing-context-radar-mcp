@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-api-pricing-context-radar-mcp"
+version = "0.1.0"
+description = "Zero-PII Official OpenRouter & LiteLLM Model Pricing, Context Window, Capability Matrix, FinOps Value & 10K-Call Workload Cost Radar Apify Actor and Hosted/Stdio MCP Server."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+  {name = "DevPulse Labs"}
+]
+keywords = [
+  "llm-pricing",
+  "openrouter",
+  "litellm",
+  "finops",
+  "context-window",
+  "ai-cost",
+  "model-comparison",
+  "mcp",
+  "apify"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: Internet :: WWW/HTTP"
+]
+dependencies = []
+
+[project.optional-dependencies]
+apify = ["apify>=2.0.0,<4.0.0"]
+
+[project.urls]
+Homepage = "https://github.com/allengoldon/llm-api-pricing-context-radar-mcp"
+Repository = "https://github.com/allengoldon/llm-api-pricing-context-radar-mcp"
+Issues = "https://github.com/allengoldon/llm-api-pricing-context-radar-mcp/issues"
+Catalog = "https://apify.com/devpulse_labs"
+
+[project.scripts]
+llm-api-pricing-context-radar-mcp = "src.main:main"
+llm-pricing-radar-mcp = "src.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]

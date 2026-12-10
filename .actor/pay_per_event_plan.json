@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "currency": "USD",
+  "pricingModel": "PAY_PER_EVENT",
+  "events": [
+    {
+      "eventName": "actor-start",
+      "title": "Actor Run Start",
+      "description": "Charged once when an LLM API Pricing & Context Radar run initializes.",
+      "priceUsd": 0.005,
+      "priceMicroUsd": 5000
+    },
+    {
+      "eventName": "pricing-feed-query",
+      "title": "Official Pricing Feed Queried",
+      "description": "Charged per official unauthenticated public JSON feed queried (OpenRouter /api/v1/models or LiteLLM model_prices_and_context_window.json).",
+      "priceUsd": 0.005,
+      "priceMicroUsd": 5000
+    },
+    {
+      "eventName": "model-record-emitted",
+      "title": "Normalized LLM Pricing & Context Record Emitted",
+      "description": "Charged per Zero-PII scrubbed, normalized, FinOps-scored LLM pricing and workload cost record emitted.",
+      "priceUsd": 0.001,
+      "priceMicroUsd": 1000
+    }
+  ]
+}

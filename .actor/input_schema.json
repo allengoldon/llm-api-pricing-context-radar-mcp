@@ -1,0 +1,189 @@
+{
+  "title": "Official OpenRouter & LiteLLM Model Pricing & Context Radar Input",
+  "description": "Query official unauthenticated public JSON feeds (OpenRouter /api/v1/models and LiteLLM model_prices_and_context_window.json), filter by capabilities and context window, rank by FinOps value, and estimate monthly workload costs.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "sources": {
+      "title": "Official Public Pricing Feeds",
+      "type": "array",
+      "description": "Official public unauthenticated JSON feeds to query: 'openrouter' and/or 'litellm'.",
+      "editor": "stringList",
+      "default": [
+        "openrouter",
+        "litellm"
+      ],
+      "prefill": [
+        "openrouter",
+        "litellm"
+      ]
+    },
+    "providers": {
+      "title": "Filter by Provider(s)",
+      "type": "array",
+      "description": "Optional list of provider slugs (for example: openai, anthropic, google, deepseek, mistralai, meta-llama, qwen, x-ai, cohere). Leave empty for all providers.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "query": {
+      "title": "Keyword / Model ID Filter",
+      "type": "string",
+      "description": "Optional substring filter matched against model ID, display name, or provider (for example: 'claude', 'gpt-4o', 'gemini', 'deepseek').",
+      "editor": "textfield",
+      "default": ""
+    },
+    "modes": {
+      "title": "Model Modes",
+      "type": "array",
+      "description": "Filter by model mode (for example: chat, completion, embedding, image_generation, audio, realtime, rerank, or 'all'). Defaults to ['chat'].",
+      "editor": "stringList",
+      "default": [
+        "chat"
+      ],
+      "prefill": [
+        "chat"
+      ]
+    },
+    "requireVision": {
+      "title": "Require Vision / Image Input",
+      "type": "boolean",
+      "description": "When true, emit only models supporting image/vision input.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "requireToolCalling": {
+      "title": "Require Tool / Function Calling",
+      "type": "boolean",
+      "description": "When true, emit only models supporting tools / function calling.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "requireStructuredOutputs": {
+      "title": "Require Structured Outputs / JSON Schema",
+      "type": "boolean",
+      "description": "When true, emit only models supporting structured outputs or response_format JSON schemas.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "requireReasoning": {
+      "title": "Require Reasoning / Thinking Support",
+      "type": "boolean",
+      "description": "When true, emit only models supporting reasoning or extended thinking.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "minContextWindow": {
+      "title": "Minimum Context Window (Tokens)",
+      "type": "integer",
+      "description": "Minimum context window in tokens (for example: 128000 for 128K context).",
+      "editor": "number",
+      "minimum": 0,
+      "default": 0
+    },
+    "maxInputUsdPer1m": {
+      "title": "Max Input Price (USD per 1M Tokens)",
+      "type": "number",
+      "description": "Optional ceiling on input token price in USD per 1M tokens (leave null/empty for no limit).",
+      "editor": "number",
+      "minimum": 0
+    },
+    "maxOutputUsdPer1m": {
+      "title": "Max Output Price (USD per 1M Tokens)",
+      "type": "number",
+      "description": "Optional ceiling on output token price in USD per 1M tokens (leave null/empty for no limit).",
+      "editor": "number",
+      "minimum": 0
+    },
+    "excludeFree": {
+      "title": "Exclude Free ($0) Tier Models",
+      "type": "boolean",
+      "description": "Exclude $0/1M promotional or rate-limited free endpoints when benchmarking paid production SLAs.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "excludeDynamicPricing": {
+      "title": "Exclude Dynamic / Unpriced Routers",
+      "type": "boolean",
+      "description": "Exclude meta-routers or entries without deterministic per-token pricing (default true).",
+      "editor": "checkbox",
+      "default": true
+    },
+    "deduplicateCanonical": {
+      "title": "Merge Canonical Models Across OpenRouter & LiteLLM",
+      "type": "boolean",
+      "description": "When true, merge matching canonical model IDs across OpenRouter and LiteLLM and compute cross-feed price discrepancy.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "monthlyCalls": {
+      "title": "Monthly Workload Call Volume",
+      "type": "integer",
+      "description": "Number of LLM API calls per month used to estimate monthly workload spend (default 10000).",
+      "editor": "number",
+      "minimum": 1,
+      "default": 10000,
+      "prefill": 10000
+    },
+    "avgInputTokensPerCall": {
+      "title": "Average Input Tokens per Call",
+      "type": "integer",
+      "description": "Average prompt tokens per call for monthly workload cost estimation (default 2000).",
+      "editor": "number",
+      "minimum": 1,
+      "default": 2000,
+      "prefill": 2000
+    },
+    "avgOutputTokensPerCall": {
+      "title": "Average Output Tokens per Call",
+      "type": "integer",
+      "description": "Average completion tokens per call for monthly workload cost estimation (default 500).",
+      "editor": "number",
+      "minimum": 1,
+      "default": 500,
+      "prefill": 500
+    },
+    "sortBy": {
+      "title": "Ranking Sort Order",
+      "type": "string",
+      "description": "Sort models by finops_value_desc, monthly_cost_asc, input_price_asc, output_price_asc, context_window_desc, capability_count_desc, or model_asc.",
+      "editor": "select",
+      "enum": [
+        "finops_value_desc",
+        "monthly_cost_asc",
+        "input_price_asc",
+        "output_price_asc",
+        "context_window_desc",
+        "capability_count_desc",
+        "model_asc"
+      ],
+      "default": "finops_value_desc"
+    },
+    "maxModels": {
+      "title": "Max Model Records to Emit",
+      "type": "integer",
+      "description": "Maximum normalized model records emitted to the dataset (1-500).",
+      "editor": "number",
+      "default": 25,
+      "prefill": 25,
+      "minimum": 1,
+      "maximum": 500
+    },
+    "userAgent": {
+      "title": "Custom Descriptive User-Agent",
+      "type": "string",
+      "description": "Optional descriptive User-Agent header for official feed requests.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "maxBudgetCents": {
+      "title": "Optional Budget Cap (USD Cents)",
+      "type": "integer",
+      "description": "Optional soft budget cap in US cents (for example: 25 means $0.25). Leave at 0 to inherit Apify platform spending limits.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    }
+  },
+  "required": []
+}

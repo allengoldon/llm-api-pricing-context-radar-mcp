@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "llm-api-pricing-context-radar-mcp",
+  "title": "Official OpenRouter & LiteLLM Model Pricing, Context & FinOps Radar MCP",
+  "description": "Query official unauthenticated public JSON feeds (OpenRouter /api/v1/models and LiteLLM model_prices_and_context_window.json) to normalize input/output USD per 1M tokens, context window, max output tokens, capabilities (vision, tool calling, structured outputs, reasoning), FinOps value ranking, and 10K-call monthly workload cost estimates with LLM_PRICING_BRIEF.md generation, DNS-pinned HTTPS SSRF allowlist, Zero-PII scrubbing, and Hosted/Stdio MCP support.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}
