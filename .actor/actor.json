@@ -13,5 +13,15 @@
   "storages": {
     "dataset": "./dataset_schema.json"
   },
-  "dockerfile": "../Dockerfile"
+  "dockerfile": "../Dockerfile",
+  "seoTitle": "LLM API Pricing, Context Window & FinOps MCP",
+  "seoDescription": "Zero-config LLM FinOps MCP querying official OpenRouter and LiteLLM JSON feeds for token pricing, context windows, and monthly cost models. No API keys.",
+  "categories": [
+    "MCP_SERVER",
+    "AI",
+    "DEVELOPER_TOOLS",
+    "AUTOMATION"
+  ],
+  "readme": "../README.md",
+  "webServerMcpPath": "/mcp"
 }

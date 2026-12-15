@@ -2,7 +2,45 @@
 
 Query strictly official unauthenticated public JSON feeds (**OpenRouter `/api/v1/models`** and **LiteLLM `model_prices_and_context_window.json`**) to normalize **input/output USD per 1M tokens**, **context window**, **max output tokens**, **capabilities** (`vision`, `tool_calling`, `structured_outputs`, `reasoning`, `prompt_caching`), **0–100 FinOps value ranking**, **cross-feed price discrepancy**, and **10K-call monthly workload cost estimates** — packaged as an **Apify Store Actor (Pay-Per-Event)**, zero-dependency Python CLI, and **Hosted/Stdio Model Context Protocol (MCP) Server** (`uvx` zero-clone ready).
 
+> **Run 24×7 Hosted or Upgrade Your Workflow:**
+> - **Run Hosted on Apify Store / Cloud MCP:** [Apify Store (`devpulse_labs/llm-api-pricing-context-radar-mcp`)](https://apify.com/devpulse_labs/llm-api-pricing-context-radar-mcp) · [One-Click Hosted MCP (`mcp.apify.com`)](https://mcp.apify.com/?actors=devpulse_labs/llm-api-pricing-context-radar-mcp) · [GitHub Source](https://github.com/allengoldon/llm-api-pricing-context-radar-mcp)
+> - **Automate LLM Router FinOps Budgets & Multi-Provider Outage Fallbacks?** → [**AI FinOps & Provider SLA Control Pack**](https://havsoul.gumroad.com/l/ai-finops-provider-sla-control-pack)
+> - **Get All 10+ Engineering, GEO, DevSecOps & MCP Kits (Save 60%+):** → [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
+> - **Enforce Automated GitHub CI/CD PR Blocking Gates:** → [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate)
+
 Built for **AI engineering teams, FinOps auditors, LLM router builders, procurement evaluators, and autonomous coding agents** that need live, machine-readable model pricing and capability telemetry without scraping or API keys.
+
+---
+
+## Live Sample Output (Real Engine JSON + `LLM_PRICING_BRIEF.md`)
+
+Running `llm-api-pricing-context-radar-mcp` normalizes OpenRouter & LiteLLM pricing feeds into 1M-token rates, monthly workload spend, capabilities, and `0–100` FinOps value rankings:
+
+```json
+{
+  "model_id": "deepseek/deepseek-chat",
+  "provider": "deepseek",
+  "mode": "chat",
+  "source_feeds_label": "openrouter+litellm",
+  "input_usd_per_1m": 0.27,
+  "output_usd_per_1m": 1.1,
+  "blended_usd_per_1m": 0.478,
+  "estimated_monthly_workload_usd": 10.9,
+  "context_window": 128000,
+  "max_output_tokens": 8192,
+  "supports_tool_calling": true,
+  "supports_structured_outputs": true,
+  "supports_reasoning": false,
+  "finops_value_score": 94.2,
+  "finops_tier": "FINOPS_LEADER"
+}
+```
+
+Sample `LLM_PRICING_BRIEF.md` FinOps Leaderboard:
+
+| # | Model ID | Provider | Input / 1M | Output / 1M | Est. Monthly | Context | Max Out | Capabilities | FinOps Score | Feeds |
+| ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | --- |
+| 1 | `deepseek/deepseek-chat` | `deepseek` | $0.27 | $1.10 | $10.90 | 128K | 8K | tools, json | **94.2** (FINOPS_LEADER) | `openrouter+litellm` |
 
 ---
 
@@ -132,12 +170,9 @@ python3 -B -m unittest discover -s tests -v
 
 ---
 
-## Hosted Cloud MCP & Companion DevPulse Labs Tools
+## Upgrade to Production Automation, White-Label Packs & 24×7 Hosted MCP
 
-- **Run Hosted on Apify Store:** [Apify Actor (`devpulse_labs/llm-api-pricing-context-radar-mcp`)](https://apify.com/devpulse_labs/llm-api-pricing-context-radar-mcp) — Pay-Per-Event pricing with a free tier.
-- **One-Click Hosted MCP Endpoint:** [`https://mcp.apify.com/?actors=devpulse_labs/llm-api-pricing-context-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/llm-api-pricing-context-radar-mcp) *(connect Claude Desktop, Cursor, or Windsurf using your Apify API token via `@apify/actors-mcp-server`).*
-- **Build Your Own Hardened MCP Servers:** [**MCP Server & AI Agent Guardrail Production Starter Kit (`$29` Starter / `$49` Pro)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 Python stdlib & TypeScript ESM `stdio` + Streamable HTTP templates with SSRF DNS-pinning, token-bucket rate limiting, prompt-injection quarantine, and micro-USD budget circuit breakers.
-- **Clip Web Tables & Technical Docs Offline:** [**Web Table & Docs Clipper Pro (`$19` Personal / `$49` Team)**](https://havsoul.gumroad.com/l/web-table-docs-clipper-pro) — 100% client-side Chrome extension (`connect-src 'none'`) exporting HTML tables (`colspan`/`rowspan`) & docs to GFM Markdown, deduplicated JSON, and Excel-safe UTF-8 CSV.
-- **Audit Websites for AI Search (GEO/SEO):** [**AI Search GEO/SEO Agency Delivery Kit (`$29` Solo / `$59` Agency)**](https://havsoul.gumroad.com/l/ai-geo-audit-agency-kit) + free browser [**DevPulse GEO Tools (`llms.txt`, 14 AI Bots `robots.txt` & JSON-LD)**](https://allengoldon.github.io/llms-txt-geo-tools/).
-- **Save 60%+ With the Flagship Bundle:** [**DevPulse All-Access Bundle (`$99` Solo / `$149` Agency Unlimited)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) **(`LIVE!`)** — flagship B2B engineering kits + Unified Audit Runner + All-18 Live Apify MCP Enterprise Bridge.
-- **Full Ecosystem Hub:** Explore all 24 MCP servers (18 live on Apify), 13 live Gumroad packs, 16 zero-upload browser suites, 2 live Chrome Web Store extensions, and 1 GitHub Action at [github.com/allengoldon](https://github.com/allengoldon).
+- **Vertical Toolkit:** [**AI FinOps & Provider SLA Control Pack**](https://havsoul.gumroad.com/l/ai-finops-provider-sla-control-pack) — Ready-to-deploy LLM token spend calculators, cross-provider failover routing policies, Statuspage SLA monitors, and Apify MCP integration scripts.
+- **Full 10-in-1 Engineering, FinOps, GEO & DevSecOps Suite (Save 60%+):** Unlock the [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle).
+- **Automated GitHub CI/CD PR Blocking Gate:** Enforce OpenAPI diffs, security headers, `llms.txt`, and SSRF checks on every PR with [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate).
+- **24×7 Hosted Cloud MCP & Apify Store:** Run zero-config scheduled jobs on [Apify Store (`devpulse_labs/llm-api-pricing-context-radar-mcp`)](https://apify.com/devpulse_labs/llm-api-pricing-context-radar-mcp) or wire Claude Desktop, Cursor, and Windsurf directly to [`https://mcp.apify.com/?actors=devpulse_labs/llm-api-pricing-context-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/llm-api-pricing-context-radar-mcp) · [GitHub Source](https://github.com/allengoldon/llm-api-pricing-context-radar-mcp).
