@@ -4,7 +4,7 @@ Query strictly official unauthenticated public JSON feeds (**OpenRouter `/api/v1
 
 > **Run 24×7 Hosted or Upgrade Your Workflow:**
 > - **Run Hosted on Apify Store / Cloud MCP:** [Apify Store (`devpulse_labs/llm-api-pricing-context-radar-mcp`)](https://apify.com/devpulse_labs/llm-api-pricing-context-radar-mcp) · [One-Click Hosted MCP (`mcp.apify.com`)](https://mcp.apify.com/?actors=devpulse_labs/llm-api-pricing-context-radar-mcp) · [GitHub Source](https://github.com/allengoldon/llm-api-pricing-context-radar-mcp)
-> - **Automate LLM Router FinOps Budgets & Multi-Provider Outage Fallbacks?** → [**AI FinOps & Provider SLA Control Pack**](https://havsoul.gumroad.com/l/ai-finops-provider-sla-control-pack)
+> - **Automate LLM Router FinOps Budgets & Multi-Provider Outage Fallbacks?** → [**AI FinOps & Provider SLA Control Pack ($39 Solo / $79 Team)**](https://havsoul.gumroad.com/l/ai-finops-provider-sla-control-pack) · [**Live White-Label CFO Dossier Preview (`Cmd/Ctrl+P` → PDF)**](https://allengoldon.github.io/previews/ai-finops-cfo-sla-dossier.html)
 > - **Get All 10+ Engineering, GEO, DevSecOps & MCP Kits (Save 60%+):** → [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
 > - **Enforce Automated GitHub CI/CD PR Blocking Gates:** → [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate)
 
